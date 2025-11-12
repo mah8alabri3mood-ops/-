@@ -1,0 +1,953 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حل كتاب النشاط - وحدة الدائرة - ٥٠ سؤالاً</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #764ba2;
+        }
+        
+        .header h1 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .teacher-info {
+            background: #f0e6ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-right: 5px solid #764ba2;
+        }
+        
+        .teacher-info p {
+            margin: 5px 0;
+            color: #5a4a6d;
+        }
+        
+        .instructions {
+            background: #e6f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-right: 5px solid #4a90d6;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            color: #764ba2;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-right: 3px solid #667eea;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .options {
+            margin: 10px 0;
+        }
+        
+        .option {
+            margin: 8px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: 1px solid #ddd;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+        }
+        
+        .option.selected {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+        }
+        
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 8px 0;
+            font-size: 16px;
+            text-align: right;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: #5a3780;
+        }
+        
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            text-align: center;
+            border-right: 5px solid #4caf50;
+        }
+        
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 15px 0;
+        }
+        
+        .feedback {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        
+        .answers {
+            text-align: right;
+            margin-top: 20px;
+        }
+        
+        .correct-answer {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        
+        .wrong-answer {
+            color: #c62828;
+            text-decoration: line-through;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: #764ba2;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .arabic-digits {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            direction: rtl;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #764ba2;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>حل كتاب النشاط - وحدة الدائرة - ٥٠ سؤالاً</h1>
+        </div>
+        
+        <div class="teacher-info">
+            <p><strong>إعداد:</strong> الأستاذ / محمود بن سعيد العبري</p>
+            <p><strong>معلم رياضيات</strong> بمدرسة الشيخ إبراهيم بن سعيد العبري</p>
+            <p><strong>ومعلم</strong> بأكاديمية سمو التعليمية</p>
+        </div>
+        
+        <div class="instructions">
+            <h3>تعليمات المراجعة التفاعلية:</h3>
+            <p>• اختر الإجابة الصحيحة لكل سؤال</p>
+            <p>• اكتب الإجابة في المكان المخصص للأسئلة المقالية</p>
+            <p>• اضغط على زر "تصحيح الإجابات" في النهاية لمعرفة نتيجتك</p>
+            <p>• استخدم الأرقام العربية (<span class="arabic-digits">٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩</span>) في إجاباتك</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="total-questions">٥٠</div>
+                <div>عدد الأسئلة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="answered-questions">٠</div>
+                <div>تم الإجابة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="remaining-questions">٥٠</div>
+                <div>متبقي</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div id="quiz-content">
+            <!-- سيتم إضافة المحتوى هنا عبر JavaScript -->
+        </div>
+        
+        <button class="btn" id="submit-btn">تصحيح الإجابات</button>
+        
+        <div class="result" id="result">
+            <h2>نتيجتك</h2>
+            <div class="score" id="score"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="answers" id="answers"></div>
+            <button class="btn" id="retry-btn">إعادة المحاولة</button>
+        </div>
+    </div>
+
+    <script>
+        // دالة لتحويل الأرقام الإنجليزية إلى عربية
+        function toArabicDigits(number) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return number.toString().replace(/\d/g, digit => arabicDigits[digit]);
+        }
+        
+        // دالة لتحويل الأرقام العربية إلى إنجليزية
+        function toEnglishDigits(arabicNumber) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return arabicNumber ? arabicNumber.toString().replace(/[٠-٩]/g, digit => arabicDigits.indexOf(digit)) : '';
+        }
+
+        // بيانات الأسئلة من كتاب النشاط (٥٠ سؤالاً)
+        const quizData = [
+            {
+                section: "١-٤ خصائص التماثل في الدائرة",
+                questions: [
+                    {
+                        type: "input",
+                        question: "إذا كان طول نصف قطر دائرة هو ٥ سم، وطول أحد أوتارها ٨ سم، فما بعد هذا الوتر عن مركز الدائرة؟",
+                        answer: "٣",
+                        unit: "سم"
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان طولا مماسين مرسومين من نقطة خارج دائرة هما ١٢ سم، وكان نصف قطر الدائرة ٥ سم، فما بعد النقطة عن مركز الدائرة؟",
+                        answer: "١٣",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "أي العبارات التالية صحيحة بالنسبة للشكل الرباعي الدائري؟",
+                        options: [
+                            "مجموع قياسي كل زاويتين متقابلتين يساوي ١٨٠°",
+                            "جميع زواياه قائمة",
+                            "قطراه متساويان في الطول"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان طول الوتر في دائرة ٢٤ سم، وبعده عن المركز ٥ سم، فما طول نصف قطر الدائرة؟",
+                        answer: "١٣",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "ما عدد محاور التماثل في الدائرة؟",
+                        options: [
+                            "عدد لا نهائي",
+                            "٤",
+                            "٢",
+                            "١"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان بعد وتر عن مركز الدائرة ٦ سم، وطول نصف القطر ١٠ سم، فما طول هذا الوتر؟",
+                        answer: "١٦",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "أي من الخصائص التالية تنطبق على الدائرة؟",
+                        options: [
+                            "لها تماثل دوراني",
+                            "جميع أوتارها متساوية",
+                            "ليس لها مركز",
+                            "جميع ما سبق"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان طول مماسين من نقطة خارجية للدائرة ١٥ سم، ونصف القطر ٨ سم، فما بعد النقطة عن المركز؟",
+                        answer: "١٧",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "المُنصِّف العمودي لأي وتر في الدائرة يمر بـ:",
+                        options: [
+                            "مركز الدائرة",
+                            "منتصف القوس",
+                            "نقطة التماس",
+                            "أي نقطة على المحيط"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان طول قطر الدائرة ٢٦ سم، فما طول الوتر الذي يبعد ١٢ سم عن المركز؟",
+                        answer: "١٠",
+                        unit: "سم"
+                    }
+                ]
+            },
+            {
+                section: "٢-٤ العلاقات بين الزوايا في الدائرة",
+                questions: [
+                    {
+                        type: "input",
+                        question: "إذا كان قياس الزاوية المركزية المقابلة لقوس معين هو ٨٠°، فما قياس الزاوية المحيطية المقابلة لنفس القوس؟",
+                        answer: "٤٠",
+                        unit: "°"
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان المستقيم AB مماسًا للدائرة عند النقطة C، وكان OC نصف قطر، فما قياس الزاوية OCB؟",
+                        answer: "٩٠",
+                        unit: "°"
+                    },
+                    {
+                        type: "input",
+                        question: "في الشكل الرباعي الدائري، إذا كانت إحدى الزوايا الداخلية تساوي ١١٠°، فما قياس الزاوية المقابلة لها؟",
+                        answer: "٧٠",
+                        unit: "°"
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كانت الزاوية بين مماس ووتر في دائرة تساوي ٥٠°، فما قياس الزاوية في القطعة المتبادلة المقابلة لنفس القوس؟",
+                        answer: "٥٠",
+                        unit: "°"
+                    },
+                    {
+                        type: "mcq",
+                        question: "الزاوية المحيطية المرسومة على قطر الدائرة قياسها:",
+                        options: [
+                            "٩٠°",
+                            "١٨٠°",
+                            "٤٥°",
+                            "٣٦٠°"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان قياس الزاوية المحيطية ٣٥°، فما قياس الزاوية المركزية المقابلة لنفس القوس؟",
+                        answer: "٧٠",
+                        unit: "°"
+                    },
+                    {
+                        type: "mcq",
+                        question: "الزوايا المحيطية التي تقابل نفس القوس تكون:",
+                        options: [
+                            "متساوية في القياس",
+                            "مختلفة في القياس",
+                            "مكملة لبعضها",
+                            "غير مرتبطة"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "في شكل رباعي دائري، إذا كانت زاوية ٨٠°، فما قياس الزاوية المقابلة لها؟",
+                        answer: "١٠٠",
+                        unit: "°"
+                    },
+                    {
+                        type: "mcq",
+                        question: "قياس الزاوية بين المماس ونصف القطر عند نقطة التماس هو:",
+                        options: [
+                            "٩٠°",
+                            "١٨٠°",
+                            "٤٥°",
+                            "٠°"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان قياس زاوية مركزية ١٢٠°، فما قياس الزاوية المحيطية المقابلة لنفس القوس؟",
+                        answer: "٦٠",
+                        unit: "°"
+                    }
+                ]
+            },
+            {
+                section: "الأوتار والمماسات",
+                questions: [
+                    {
+                        type: "input",
+                        question: "إذا كان قطر الدائرة ١٠ سم، فما طول الوتر الذي يبعد ٣ سم عن المركز؟",
+                        answer: "٨",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "ما الخاصية التي تنص على أن 'الأوتار المتساوية في الدائرة تكون متساوية في البعد عن المركز'؟",
+                        options: [
+                            "خاصية التماثل",
+                            "خاصية الأوتار المتساوية", 
+                            "خاصية المماسات",
+                            "خاصية الزوايا المحيطية"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        type: "mcq",
+                        question: "أي من الأشكال التالية يمكن أن يكون شكلًا رباعيًا دائريًا؟",
+                        options: [
+                            "مربع",
+                            "مستطيل", 
+                            "شبه منحرف متطابق الساقين",
+                            "جميع ما سبق"
+                        ],
+                        answer: 3
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان طول وتر في دائرة ٣٠ سم، ونصف القطر ١٧ سم، فما بعد الوتر عن المركز؟",
+                        answer: "٨",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "المماس للدائرة يلامسها في:",
+                        options: [
+                            "نقطة واحدة",
+                            "نقطتين",
+                            "ثلاث نقاط",
+                            "لا يلامسها"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان طول مماس من نقطة خارجية ٢٠ سم، وبعد النقطة عن المركز ٢٩ سم، فما طول نصف القطر؟",
+                        answer: "٢١",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "الزاوية بين مماس ووتر تمر بنقطة التماس تساوي:",
+                        options: [
+                            "الزاوية في القطعة المتبادلة",
+                            "الزاوية المركزية",
+                            "الزاوية المحيطية",
+                            "الزاوية المستقيمة"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان قياس زاوية بين مماس ووتر ٦٥°، فما قياس الزاوية في القطعة المتبادلة؟",
+                        answer: "٦٥",
+                        unit: "°"
+                    },
+                    {
+                        type: "mcq",
+                        question: "الأوتار المتساوية في الدائرة تقابل:",
+                        options: [
+                            "أقواس متساوية",
+                            "أقواس مختلفة",
+                            "زوايا مركزية مختلفة",
+                            "لا شيء مما سبق"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان طول قوس ١٨ سم، وقياس الزاوية المركزية المقابلة له ٦٠°، فما محيط الدائرة؟",
+                        answer: "١٠٨",
+                        unit: "سم"
+                    }
+                ]
+            },
+            {
+                section: "تمارين تطبيقية متقدمة",
+                questions: [
+                    {
+                        type: "input",
+                        question: "في دائرة نصف قطرها ١٥ سم، أوجد طول الوتر الذي يبعد ٩ سم عن المركز؟",
+                        answer: "٢٤",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "مجموع الزوايا المتقابلة في الشكل الرباعي الدائري يساوي:",
+                        options: [
+                            "١٨٠°",
+                            "٩٠°",
+                            "٣٦٠°",
+                            "٢٧٠°"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان قياس زاوية في شكل رباعي دائري ٩٥°، فما قياس الزاوية المقابلة لها؟",
+                        answer: "٨٥",
+                        unit: "°"
+                    },
+                    {
+                        type: "mcq",
+                        question: "نظرية القطعة المتبادلة تربط بين:",
+                        options: [
+                            "الزاوية بين المماس والوتر والزاوية في القطعة المتبادلة",
+                            "الزاوية المركزية والمحيطية",
+                            "الأوتار المتساوية",
+                            "المماسات المتوازية"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان قياس زاوية محيطية ٢٨°، فما قياس القوس المقابل لها؟",
+                        answer: "٥٦",
+                        unit: "°"
+                    },
+                    {
+                        type: "mcq",
+                        question: "أي من العبارات التالية صحيحة عن الدائرة؟",
+                        options: [
+                            "جميع أنصاف أقطارها متساوية",
+                            "لها محور تماثل واحد",
+                            "ليس لها تماثل دوراني",
+                            "جميع أوتارها متساوية الطول"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان محيط الدائرة ٨٨ سم، فما طول قوس زاويته المركزية ٤٥°؟",
+                        answer: "١١",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "الزاوية الخارجة عن الشكل الرباعي الدائري تساوي:",
+                        options: [
+                            "الزاوية الداخلية المقابلة للمجاورة",
+                            "الزاوية المركزية",
+                            "الزاوية المحيطية",
+                            "مجموع الزوايا الداخلية"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان قياس زاوية بين قطرين في دائرة ١١٠°، فما قياس الزاوية بين المماسين عند نهايتي أحد الأقطار؟",
+                        answer: "٧٠",
+                        unit: "°"
+                    },
+                    {
+                        type: "mcq",
+                        question: "المثلث المرسوم في نصف دائرة يكون:",
+                        options: [
+                            "قائم الزاوية",
+                            "متطابق الأضلاع",
+                            "منفرج الزاوية",
+                            "حاد الزوايا"
+                        ],
+                        answer: 0
+                    }
+                ]
+            },
+            {
+                section: "مسائل متنوعة",
+                questions: [
+                    {
+                        type: "input",
+                        question: "إذا كان طول وتر في دائرة ٤٠ سم، ونصف القطر ٢٥ سم، فما بعد الوتر عن المركز؟",
+                        answer: "١٥",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "الزاوية في مركز الدائرة تساوي:",
+                        options: [
+                            "ضعف الزاوية المحيطية المقابلة لنفس القوس",
+                            "نصف الزاوية المحيطية",
+                            "مساوية للزاوية المحيطية",
+                            "لا شيء مما سبق"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان قياس زاوية بين مماس وقاطع ٣٠°، وقياس الزاوية بين القاطع والوتر ٢٠°، فما قياس الزاوية في القطعة المتبادلة؟",
+                        answer: "٣٠",
+                        unit: "°"
+                    },
+                    {
+                        type: "mcq",
+                        question: "أي من الأشكال التالية لا يمكن أن يكون رباعيًا دائريًا؟",
+                        options: [
+                            "شبه منحرف غير متطابق الساقين",
+                            "مستطيل",
+                            "مربع",
+                            "معين"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان قياس زاوية في شكل رباعي دائري ١٢٠°، والزاوية المجاورة لها ٨٠°، فما قياس الزاوية المقابلة للزاوية ١٢٠°؟",
+                        answer: "٦٠",
+                        unit: "°"
+                    },
+                    {
+                        type: "mcq",
+                        question: "المماسان المرسومان من نقطة خارج الدائرة يكونان:",
+                        options: [
+                            "متساويين في الطول",
+                            "مختلفين في الطول",
+                            "متوازيين",
+                            "متعامدين"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان طول قوس في دائرة ٢٢ سم، وقياس زاويته المركزية ٦٠°، فما طول نصف قطر الدائرة؟",
+                        answer: "٢١",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "الزاوية بين قطرين في دائرة تقابل:",
+                        options: [
+                            "قوسًا محددًا",
+                            "القطر كاملًا",
+                            "نصف القطر",
+                            "المماس"
+                        ],
+                        answer: 0
+                    },
+                    {
+                        type: "input",
+                        question: "إذا كان محيط الدائرة ١٣٢ سم، فما طول قوس زاويته ٩٠°؟",
+                        answer: "٣٣",
+                        unit: "سم"
+                    },
+                    {
+                        type: "mcq",
+                        question: "في الدائرة، الزاوية المحيطية المرسومة على القطر تكون:",
+                        options: [
+                            "قائمة",
+                            "حادة",
+                            "منفرجة",
+                            "مستقيمة"
+                        ],
+                        answer: 0
+                    }
+                ]
+            }
+        ];
+
+        // جمع جميع الأسئلة في مصفوفة واحدة
+        let allQuestions = [];
+        let correctAnswers = [];
+        
+        quizData.forEach(section => {
+            section.questions.forEach(q => {
+                allQuestions.push(q);
+                correctAnswers.push(q.answer);
+            });
+        });
+
+        // تهيئة المتغيرات
+        let userAnswers = new Array(allQuestions.length);
+        const quizContainer = document.getElementById('quiz-content');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultContainer = document.getElementById('result');
+        const scoreElement = document.getElementById('score');
+        const feedbackElement = document.getElementById('feedback');
+        const answersElement = document.getElementById('answers');
+        const retryBtn = document.getElementById('retry-btn');
+        const progressBar = document.getElementById('progress');
+        const answeredElement = document.getElementById('answered-questions');
+        const remainingElement = document.getElementById('remaining-questions');
+
+        // إنشاء المحتوى التعليمي التفاعلي
+        function createQuizContent() {
+            quizContainer.innerHTML = '';
+            userAnswers = new Array(allQuestions.length);
+            
+            quizData.forEach((section, sectionIndex) => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'section';
+                
+                const sectionTitle = document.createElement('h2');
+                sectionTitle.className = 'section-title';
+                sectionTitle.textContent = section.section;
+                sectionDiv.appendChild(sectionTitle);
+                
+                section.questions.forEach((q, qIndex) => {
+                    const globalIndex = getGlobalIndex(sectionIndex, qIndex);
+                    
+                    const questionDiv = document.createElement('div');
+                    questionDiv.className = 'question';
+                    
+                    const questionNumber = document.createElement('div');
+                    questionNumber.className = 'question-number';
+                    questionNumber.textContent = toArabicDigits(globalIndex + 1);
+                    questionDiv.appendChild(questionNumber);
+                    
+                    const questionText = document.createElement('p');
+                    questionText.textContent = q.question;
+                    questionDiv.appendChild(questionText);
+                    
+                    if (q.type === 'mcq') {
+                        const optionsDiv = document.createElement('div');
+                        optionsDiv.className = 'options';
+                        
+                        q.options.forEach((option, optIndex) => {
+                            const optionDiv = document.createElement('div');
+                            optionDiv.className = 'option';
+                            optionDiv.textContent = option;
+                            optionDiv.dataset.index = optIndex;
+                            
+                            optionDiv.addEventListener('click', function() {
+                                // إزالة التحديد من جميع الخيارات
+                                const allOptions = optionsDiv.querySelectorAll('.option');
+                                allOptions.forEach(opt => opt.classList.remove('selected'));
+                                
+                                // تحديد الخيار الحالي
+                                this.classList.add('selected');
+                                userAnswers[globalIndex] = parseInt(this.dataset.index);
+                                updateProgress();
+                            });
+                            
+                            optionsDiv.appendChild(optionDiv);
+                        });
+                        
+                        questionDiv.appendChild(optionsDiv);
+                    } else {
+                        const input = document.createElement('input');
+                        input.type = 'text';
+                        input.placeholder = 'أدخل إجابتك هنا' + (q.unit ? ` (${q.unit})` : '');
+                        
+                        input.addEventListener('input', function() {
+                            userAnswers[globalIndex] = this.value.trim();
+                            updateProgress();
+                        });
+                        
+                        questionDiv.appendChild(input);
+                    }
+                    
+                    sectionDiv.appendChild(questionDiv);
+                });
+                
+                quizContainer.appendChild(sectionDiv);
+            });
+            
+            updateProgress();
+        }
+
+        // حساب الفهرس العالمي للسؤال
+        function getGlobalIndex(sectionIndex, qIndex) {
+            let globalIndex = 0;
+            for (let i = 0; i < sectionIndex; i++) {
+                globalIndex += quizData[i].questions.length;
+            }
+            return globalIndex + qIndex;
+        }
+
+        // تحديث شريط التقدم والإحصائيات
+        function updateProgress() {
+            const answered = userAnswers.filter(answer => answer !== undefined && answer !== '').length;
+            const progress = (answered / allQuestions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            answeredElement.textContent = toArabicDigits(answered);
+            remainingElement.textContent = toArabicDigits(allQuestions.length - answered);
+        }
+
+        // تصحيح الإجابات
+        function checkAnswers() {
+            let score = 0;
+            let answersHTML = '<h3>الإجابات الصحيحة:</h3><ol>';
+            
+            allQuestions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const correctAnswer = correctAnswers[index];
+                let isCorrect = false;
+                
+                if (q.type === 'mcq') {
+                    isCorrect = userAnswer === q.answer;
+                } else {
+                    // تحويل الإجابة العربية إلى إنجليزية للمقارنة
+                    const userAnswerEnglish = userAnswer ? toEnglishDigits(userAnswer) : '';
+                    const correctAnswerEnglish = toEnglishDigits(correctAnswer);
+                    isCorrect = userAnswerEnglish && userAnswerEnglish.toLowerCase() === correctAnswerEnglish.toLowerCase();
+                }
+                
+                if (isCorrect) {
+                    score++;
+                }
+                
+                // إضافة الإجابة إلى قائمة المراجعة
+                answersHTML += `<li>`;
+                answersHTML += `<span class="${isCorrect ? 'correct-answer' : 'wrong-answer'}">`;
+                
+                if (q.type === 'mcq') {
+                    answersHTML += `إجابتك: ${userAnswer !== undefined ? q.options[userAnswer] : 'لم تجب'}`;
+                } else {
+                    answersHTML += `إجابتك: ${userAnswer || 'لم تجب'}`;
+                }
+                
+                answersHTML += `</span> | `;
+                answersHTML += `<span class="correct-answer">الإجابة الصحيحة: `;
+                
+                if (q.type === 'mcq') {
+                    answersHTML += q.options[q.answer];
+                } else {
+                    answersHTML += correctAnswer + (q.unit ? ` ${q.unit}` : '');
+                }
+                
+                answersHTML += `</span>`;
+                answersHTML += `</li>`;
+            });
+            
+            answersHTML += '</ol>';
+            answersElement.innerHTML = answersHTML;
+            
+            // عرض النتيجة
+            scoreElement.textContent = `${toArabicDigits(score)} / ${toArabicDigits(allQuestions.length)}`;
+            
+            if (score === allQuestions.length) {
+                feedbackElement.textContent = 'ممتاز! 👏 إجاباتك صحيحة تمامًا - تفوق رائع!';
+            } else if (score >= allQuestions.length * 0.8) {
+                feedbackElement.textContent = 'متفوق! 🌟 أداء ممتاز في وحدة الدائرة';
+            } else if (score >= allQuestions.length * 0.7) {
+                feedbackElement.textContent = 'جيد جدًا! 👍 لديك فهم قوي لموضوع الدائرة';
+            } else if (score >= allQuestions.length * 0.5) {
+                feedbackElement.textContent = 'جيد! يمكنك تحسين أدائك بمراجعة بعض النقاط';
+            } else {
+                feedbackElement.textContent = 'تحتاج إلى مراجعة شاملة لوحدة الدائرة';
+            }
+            
+            resultContainer.style.display = 'block';
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        // إعادة المحاولة
+        function retryQuiz() {
+            resultContainer.style.display = 'none';
+            createQuizContent();
+            window.scrollTo(0, 0);
+        }
+
+        // إضافة المستمعين للأحداث
+        submitBtn.addEventListener('click', checkAnswers);
+        retryBtn.addEventListener('click', retryQuiz);
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', createQuizContent);
+    </script>
+</body>
+</html>
